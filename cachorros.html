@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cachorros - Puppy Toy Perú</title>
+  <meta name="description" content="Todos nuestros cachorros Caniche/Poodle disponibles. Mini Toy, Toy y Enano con garantía y certificado.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#C83B15', dark: '#a03010', light: '#e04a20' },
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+    }
+    .whatsapp-float::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.3);
+      animation: ripple 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .paw-prints {
+      position: absolute;
+      top: -10px;
+      right: -5px;
+      font-size: 24px;
+      transform: rotate(-15deg);
+    }
+  </style>
+</head>
+<body class="bg-white">
+  
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <!-- Top Contact Bar -->
+    <div class="w-full py-2 px-4 bg-primary">
+      <div class="max-w-7xl mx-auto flex justify-center items-center gap-2">
+        <span class="text-white text-sm font-medium uppercase tracking-wide">CONTÁCTANOS AL</span>
+        <a href="tel:+51900110369" class="flex items-center gap-1 text-white text-sm font-bold hover:underline">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          +51 900 110 369
+        </a>
+      </div>
+    </div>
+    
+    <!-- Main Navigation -->
+    <nav class="w-full bg-white px-4 border-b-[10px] border-primary">
+      <div class="max-w-7xl mx-auto flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="/" class="flex-shrink-0">
+          <img src="https://puppytoyperu.com/wp-content/uploads/2025/08/LOGOTIPO-PUPPY-TOY-1.webp" 
+               alt="Puppy Toy Perú" class="h-14 w-auto object-contain">
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="/" class="px-6 py-2 rounded-full text-sm font-medium text-gray-700 border-2 border-gray-300 hover:border-primary hover:text-primary transition-all bg-white">Inicio</a>
+          <a href="/cachorros.html" class="px-6 py-2 rounded-full text-sm font-medium text-gray-700 border-2 border-gray-300 hover:border-primary hover:text-primary transition-all bg-white">Cachorros</a>
+          <a href="/familias.html" class="px-6 py-2 rounded-full text-sm font-medium text-gray-700 border-2 border-gray-300 hover:border-primary hover:text-primary transition-all bg-white">Familias</a>
+          <a href="/informacion.html" class="px-6 py-2 rounded-full text-sm font-medium text-gray-700 border-2 border-gray-300 hover:border-primary hover:text-primary transition-all bg-white">Información</a>
+          <a href="/visitanos.html" class="px-6 py-2 rounded-full text-sm font-medium text-gray-700 border-2 border-gray-300 hover:border-primary hover:text-primary transition-all bg-white">Visítanos</a>
+        </div>
+        
+        <!-- Cart -->
+        <div class="hidden lg:flex items-center">
+          <button class="p-3 rounded-full bg-primary hover:opacity-90 transition-all" aria-label="Carrito">
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-white"></i>
+          </button>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md hover:bg-gray-100">
+          <i data-lucide="menu" class="w-7 h-7 text-gray-700"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- Spacer for fixed header -->
+  <div class="h-28"></div>
+  
+  <!-- Breadcrumb -->
+  <div class="w-full bg-gray-50 py-4 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center gap-2 text-sm text-gray-600">
+        <a href="/" class="hover:text-primary">Inicio</a>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        <span class="text-primary font-medium">Visítanos</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main Content -->
+  <section class="w-full py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row gap-8">
+        
+        <!-- Sidebar -->
+        <aside class="w-full lg:w-64 flex-shrink-0">
+          <!-- Categories Widget -->
+          <div class="bg-white rounded-xl shadow p-6 mb-6">
+            <h3 class="text-lg font-bold uppercase mb-4 flex items-center gap-2">
+              <i data-lucide="grid-3x3" class="w-5 h-5 text-primary"></i>
+              Categorías
+            </h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg bg-primary text-white">
+                  <span>Todos</span>
+                  <span class="bg-white text-primary text-xs px-2 py-1 rounded-full">24</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 text-gray-700 transition-all">
+                  <span>Mini Toy</span>
+                  <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full">8</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 text-gray-700 transition-all">
+                  <span>Toy</span>
+                  <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full">10</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-100 text-gray-700 transition-all">
+                  <span>Enano</span>
+                  <span class="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full">6</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Price Filter -->
+          <div class="bg-white rounded-xl shadow p-6">
+            <h3 class="text-lg font-bold uppercase mb-4 flex items-center gap-2">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-primary"></i>
+              Filtros
+            </h3>
+            <div class="space-y-3">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                <span class="text-gray-700">Disponibles</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary">
+                <span class="text-gray-700">En oferta</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+        
+        <!-- Products Grid -->
+        <div class="flex-1">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+            <h1 class="text-2xl md:text-3xl font-bold uppercase">Tienda</h1>
+            <div class="flex items-center gap-4">
+              <span class="text-gray-600 text-sm">Mostrando 1-12 de 24 productos</span>
+              <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary">
+                <option>Ordenar por defecto</option>
+                <option>Precio: menor a mayor</option>
+                <option>Precio: mayor a menor</option>
+                <option>Más recientes</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Products Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Product 1 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-15_11_11zon-800x800.webp" 
+                     alt="Poodle Toy Negro" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE TOY NEGRO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-1_4_11zon-800x800.webp" 
+                     alt="Poodle Mini Toy Negro" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE MINI TOY NEGRO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">MINI TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">S/3,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-11_5_11zon-800x800.webp" 
+                     alt="Poodle Toy Beige" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE TOY BEIGE</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-5_8_11zon-800x800.webp" 
+                     alt="Poodle Mini Toy Rojo" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE MINI TOY ROJO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">MINI TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">S/4,900.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-14_3_11zon-800x800.webp" 
+                     alt="Poodle Toy Marron Chocolate" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE TOY MARRON CHOCOLATE</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">S/4,000.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 6 (Sale) -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group relative">
+              <span class="absolute top-3 left-3 bg-[#16A1CC] text-white text-xs font-bold px-3 py-1 rounded-lg z-10">-10%</span>
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/puppy-wb_11zon-800x800.webp" 
+                     alt="Poodle Toy Rojo" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE TOY ROJO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">TOY</a>
+                <p class="text-primary font-bold text-xl mt-2">
+                  <del class="text-gray-400 text-base mr-2">S/5,000.00</del>
+                  S/4,500.00
+                </p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 7 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-15_11_11zon-800x800.webp" 
+                     alt="Poodle Enano Apricot" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO APRICOT</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/3,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 8 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-1_4_11zon-800x800.webp" 
+                     alt="Poodle Enano Beige" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO BEIGE</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 9 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-11_5_11zon-800x800.webp" 
+                     alt="Poodle Enano Blanco" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO BLANCO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 10 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-5_8_11zon-800x800.webp" 
+                     alt="Poodle Enano Exotico" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO EXÓTICO O MERLE</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,000.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 11 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/ptp-fotos-prod-14_3_11zon-800x800.webp" 
+                     alt="Poodle Enano Marron" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO MARRON</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/4,000.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+            <!-- Product 12 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow hover:shadow-lg transition-all group">
+              <a href="#" class="block overflow-hidden relative">
+                <img src="https://puppytoyperu.com/wp-content/uploads/2025/11/puppy-wb_11zon-800x800.webp" 
+                     alt="Poodle Enano Negro" class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500">
+              </a>
+              <div class="p-4 text-center">
+                <h3 class="font-semibold text-gray-800 mb-1"><a href="#" class="hover:text-primary">POODLE ENANO NEGRO</a></h3>
+                <a href="#" class="text-sm text-gray-500 hover:text-primary">ENANO</a>
+                <p class="text-primary font-bold text-xl mt-2">S/2,500.00</p>
+                <button class="mt-3 w-full px-4 py-2 bg-[#F9EBE7] text-gray-700 text-sm rounded-lg hover:bg-primary hover:text-white transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  Añadir al carrito
+                </button>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Pagination -->
+          <div class="flex justify-center items-center gap-2 mt-10">
+            <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-all">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button class="w-10 h-10 rounded-full bg-primary text-white font-bold">1</button>
+            <button class="w-10 h-10 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all">2</button>
+            <button class="w-10 h-10 rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- International Puppies Section -->
+  <section class="w-full bg-primary py-16 md:py-20 px-4 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cpath d=\"M30 0L37 23L60 30L37 37L30 60L23 37L0 30L23 23L30 0Z\" fill=\"white\"/%3E%3C/svg%3E'); background-size: 60px;"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="text-white">
+          <h2 class="text-2xl md:text-3xl font-bold uppercase mb-6">Nuestros cachorros en el extranjero</h2>
+          <p class="text-lg leading-relaxed">
+            Entregas de nuestros cachorros con sus nuevas familias.
+          </p>
+        </div>
+        <div class="aspect-video rounded-2xl overflow-hidden shadow-2xl">
+          <iframe src="https://player.vimeo.com/video/1145848655?muted=1&autoplay=1&loop=1&background=1" 
+                  class="w-full h-full" frameborder="0" allow="autoplay; fullscreen" title="International Puppies"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="w-full bg-white py-12 md:py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all">
+          <div class="flex justify-center mb-4">
+            <i data-lucide="truck" class="w-12 h-12 text-primary"></i>
+          </div>
+          <h3 class="text-lg font-bold uppercase mb-2">Entrega a Domicilio</h3>
+          <p class="text-gray-600 text-sm">Recibe a tu caniche en la puerta de tu hogar, con total seguridad y cariño.</p>
+        </div>
+        <div class="text-center p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all">
+          <div class="flex justify-center mb-4">
+            <i data-lucide="gift" class="w-12 h-12 text-primary"></i>
+          </div>
+          <h3 class="text-lg font-bold uppercase mb-2">Regalo Especial</h3>
+          <p class="text-gray-600 text-sm">Sorprende a quien más quieres con un tierno caniche lleno de amor.</p>
+        </div>
+        <div class="text-center p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all">
+          <div class="flex justify-center mb-4">
+            <i data-lucide="award" class="w-12 h-12 text-primary"></i>
+          </div>
+          <h3 class="text-lg font-bold uppercase mb-2">Cachorros de Calidad</h3>
+          <p class="text-gray-600 text-sm">Caniches con pedigree, vacunados y criados en ambiente familiar</p>
+        </div>
+        <div class="text-center p-6 bg-white rounded-xl shadow hover:shadow-lg transition-all">
+          <div class="flex justify-center mb-4">
+            <i data-lucide="shield-check" class="w-12 h-12 text-primary"></i>
+          </div>
+          <h3 class="text-lg font-bold uppercase mb-2">Compra con Confianza</h3>
+          <p class="text-gray-600 text-sm">Atención personalizada y asesoría antes y después de la compra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="w-full bg-[#F7F7F7] pt-12 pb-6 px-4">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <img src="https://puppytoyperu.com/wp-content/uploads/2025/08/LOGOTIPO-PUPPY-TOY-1.webp" 
+             alt="Puppy Toy Perú" class="h-16 w-auto mx-auto object-contain">
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 md:gap-8 mb-8">
+        <a href="/visitanos.html" class="text-gray-600 hover:text-primary transition-colors">Visítanos</a>
+        <a href="/familias.html" class="text-gray-600 hover:text-primary transition-colors">Familia</a>
+        <a href="/informacion.html" class="text-gray-600 hover:text-primary transition-colors">Información</a>
+        <a href="/visitanos.html" class="text-gray-600 hover:text-primary transition-colors">Visitanos</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">Mini Toy</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">Toy</a>
+        <a href="#" class="text-gray-600 hover:text-primary transition-colors">Enano</a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 md:gap-10 mb-8">
+        <a href="mailto:contacto@puppytoy.com" class="flex items-center gap-2 text-gray-600 hover:text-primary transition-colors">
+          <i data-lucide="mail" class="w-5 h-5"></i>
+          contacto@puppytoy.com
+        </a>
+        <a href="tel:+51900110369" class="flex items-center gap-2 text-gray-600 hover:text-primary transition-colors">
+          <i data-lucide="phone" class="w-5 h-5"></i>
+          +51 900 110 369
+        </a>
+        <a href="https://instagram.com/puppytoyperu" class="flex items-center gap-2 text-gray-600 hover:text-primary transition-colors">
+          <i data-lucide="instagram" class="w-5 h-5"></i>
+          @puppytoyperu
+        </a>
+      </div>
+      <div class="text-center mb-6">
+        <p class="text-gray-600 flex items-center justify-center gap-2">
+          <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+          LIMA, PERÚ - Oficina Presencial – Los Olivos
+        </p>
+      </div>
+      <div class="border-t border-gray-200 pt-6 text-center">
+        <p class="text-gray-500 text-sm">
+          Copyright 2025 - Uso exclusivo y todos los derechos reservados legalmente Puppy Toy Perú
+        </p>
+      </div>
+      <div class="text-center mt-4">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-gray-500 hover:text-primary transition-colors text-sm">
+          Regresar arriba
+        </button>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    lucide.createIcons();
+  </script>
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/51900110369" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="paw-prints">🐾</span>
+  </a>
+
+</body>
+</html>
